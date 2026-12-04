@@ -8,6 +8,11 @@ This project uses pre-1.0 semver until intentional launch:
 - Minor: user-visible features, workflow changes, schema changes, integrations, and release-prep milestones.
 - Major: reserved for the intentional `1.0.0` launch.
 
+## [0.38.1] - 2026-12-04
+
+- Refreshed the public homepage, trainer bio, and page metadata to reflect Nick’s in-home training and work with adults 50+.
+- Added three training services, the meet-and-greet process, and nine FAQs to the public pricing page alongside the existing packages.
+
 ## [0.38.0] - 2026-11-20
 
 - Separated exercise type, movement/focus, equipment, target areas, and common use into controlled, searchable classifications.
