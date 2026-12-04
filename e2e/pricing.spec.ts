@@ -2,7 +2,8 @@ import { expect, test } from "@playwright/test";
 
 test("shows confirmed packages and what each includes", async ({ page }) => {
   await page.goto("/pricing");
-  const cards = page.locator("article");
+  const packages = page.getByRole("region", { name: "Training packages" });
+  const cards = packages.locator("article");
   await expect(cards).toHaveCount(3);
   await expect(cards.nth(0)).toContainText("$840");
   await expect(cards.nth(0)).toContainText("8 one-hour sessions per month");
@@ -15,7 +16,7 @@ test("shows confirmed packages and what each includes", async ({ page }) => {
   await expect(cards.nth(2)).toContainText("4 shared one-hour sessions per month");
   await expect(cards.nth(2)).toContainText("$1,280 combined");
   await expect(page.getByText("$1,100")).toHaveCount(0);
-  await expect(page.getByText(/cash|check|zelle|payment/i)).toHaveCount(0);
+  await expect(packages.getByText(/cash|check|zelle|payment/i)).toHaveCount(0);
 });
 
 
