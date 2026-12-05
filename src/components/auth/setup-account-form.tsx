@@ -19,7 +19,7 @@ export function SetupAccountForm() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState(
     inviteError === "invite_expired"
-      ? "This invite link is expired or was already used. Ask your trainer to send a fresh invite, then open it in a fresh incognito window."
+      ? "This invite link has expired or has already been used. Ask your trainer to send a fresh invite, then open it in a fresh incognito window."
       : "Use the invite link from your email to set your password.",
   );
   const [saving, setSaving] = useState(false);

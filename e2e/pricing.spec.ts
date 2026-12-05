@@ -10,7 +10,7 @@ test("shows confirmed packages and what each includes", async ({ page }) => {
   await expect(cards.nth(1)).toContainText("$550");
   await expect(cards.nth(1)).toContainText("4 one-hour sessions per month");
   await expect(cards.nth(1)).toContainText("Monthly Personal Training & Coaching");
-  await expect(cards.nth(1)).toContainText("2 custom written workouts");
+  await expect(cards.nth(1)).toContainText("2 custom-written workouts");
   await expect(cards.nth(1)).toContainText("Online coaching throughout the month");
   await expect(cards.nth(2)).toContainText("$640");
   await expect(cards.nth(2)).toContainText("4 shared one-hour sessions per month");

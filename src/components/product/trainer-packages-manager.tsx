@@ -5,6 +5,7 @@ import { Plus, Save, X } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatCount } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import type { PackageType, TrainingPackage } from "@/lib/types";
@@ -249,7 +250,7 @@ export function TrainerPackagesManager({
                     <p className="mt-1 text-sm text-stone-500">{packageType.billingTerms || packageType.policyNotes || "No terms added"}</p>
                   </div>
                   <Badge variant={packageType.kind === "partner_training" ? "bronze" : "dark"}>{packageKindLabel(packageType.kind)}</Badge>
-                  <p className="text-sm text-stone-600">{packageType.sessionCount === null ? "Open" : `${packageType.sessionCount} sessions`}</p>
+                  <p className="text-sm text-stone-600">{packageType.sessionCount === null ? "Open" : formatCount(packageType.sessionCount, "session")}</p>
                   <p className="text-sm font-semibold text-charcoal-950">{formatPrice(packageType.priceCents, packageType.currency)}</p>
                 </button>
               ))}

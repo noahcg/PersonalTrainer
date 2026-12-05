@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     const selectedClientIds = Array.from(new Set(clientIds.filter(Boolean)));
 
     if (!planId) {
-      return NextResponse.json({ error: "Plan id is required." }, { status: 400 });
+      return NextResponse.json({ error: "A plan ID is required." }, { status: 400 });
     }
 
     const supabase = await createClient();

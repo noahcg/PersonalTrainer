@@ -9,6 +9,10 @@ export function formatPercent(value: number) {
   return `${Math.round(value)}%`;
 }
 
+export function formatCount(count: number, noun: string) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
 export function initials(name: string) {
   return name
     .split(" ")

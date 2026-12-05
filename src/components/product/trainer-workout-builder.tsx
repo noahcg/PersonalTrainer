@@ -30,7 +30,7 @@ import { Card } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import { getExercisePrescriptionType, getWorkoutExercisePrescriptionType, prescriptionTypeLabel } from "@/lib/exercise-prescriptions";
 import type { Exercise, Workout, WorkoutBlock, WorkoutExercise } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, formatCount } from "@/lib/utils";
 import { useDemoExercises } from "@/components/product/use-demo-exercises";
 import { ExerciseFilters } from "@/components/product/exercise-filters";
 import { classificationLabels, emptyFacets, exerciseSearchText, matchesExercise, type ExerciseFacets } from "@/lib/exercise-classification";
@@ -448,7 +448,7 @@ export function TrainerWorkoutBuilder({
 
             <WorkoutDetailsHeader draft={draft} onDraftChange={setDraft} />
 
-            <p className="mt-4 text-sm text-stone-500">{totalExerciseCount} exercises · Build any section, then fine-tune the prescriptions below.</p>
+            <p className="mt-4 text-sm text-stone-500">{formatCount(totalExerciseCount, "exercise")} · Build any section, then fine-tune the prescriptions below.</p>
           </div>
 
           {draft.blocks.map((block) => {
@@ -466,7 +466,7 @@ export function TrainerWorkoutBuilder({
                           onChange={(event) => updateBlock(stepId, (current) => ({ ...current, label: event.target.value }))}
                           onBlur={() => updateBlock(stepId, (current) => ({ ...current, label: current.label.trim() || step.title }))} />
                       ) : <h3 className="font-serif text-2xl font-semibold">{block.label}</h3>}
-                      <p className="mt-1 text-xs text-stone-500">{block.exercises.length ? `${block.exercises.length} exercises` : "Optional section"} · {block.intent}</p>
+                      <p className="mt-1 text-xs text-stone-500">{block.exercises.length ? formatCount(block.exercises.length, "exercise") : "Optional section"} · {block.intent}</p>
                     </div>
                   </div>
                   <Button variant="secondary" size="sm" onClick={(event) => openPicker(stepId, event.currentTarget)}><Plus className="size-4" />Add exercises</Button>
@@ -512,7 +512,7 @@ export function TrainerWorkoutBuilder({
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
               <details className="mb-4 rounded-2xl border border-stone-200 bg-white/70 p-4">
-                <summary className="cursor-pointer text-sm font-semibold">Filter exercises · {recommendedExercises.length} results</summary>
+                <summary className="cursor-pointer text-sm font-semibold">Filter exercises · {formatCount(recommendedExercises.length, "result")}</summary>
                 <ExerciseFilters value={exerciseFacets} onChange={(next) => { setExerciseFacets(next); setExerciseLimit(60); }} onClear={() => setQuery("")} count={recommendedExercises.length} />
               </details>
               <div className="grid gap-3 lg:grid-cols-2">
@@ -542,7 +542,7 @@ export function TrainerWorkoutBuilder({
               <p className="text-sm text-stone-500" role="status">{pickedIds.length} selected for {activeStepLabel}</p>
               <div className="flex gap-2">
                 <Dialog.Close asChild><Button variant="secondary">Cancel</Button></Dialog.Close>
-                <Button variant="warm" disabled={!pickedIds.length} onClick={addPickedExercises}>Add {pickedIds.length || ""} exercises</Button>
+                <Button variant="warm" disabled={!pickedIds.length} onClick={addPickedExercises}>Add {pickedIds.length ? formatCount(pickedIds.length, "exercise") : "exercises"}</Button>
               </div>
             </div>
           </div>
@@ -664,7 +664,7 @@ function WorkoutList({
                 </span>
                 <span className="mt-1 line-clamp-1 text-xs text-stone-500">{workout.coachNotes || "No notes yet."}</span>
               </span>
-              <span className="text-sm text-stone-600">{workout.blocks.filter((block) => block.exercises.length > 0).length} sections</span>
+              <span className="text-sm text-stone-600">{formatCount(workout.blocks.filter((block) => block.exercises.length > 0).length, "section")}</span>
               <span className="text-sm text-stone-600">{workoutExerciseCount(workout)}</span>
               <span className="text-sm text-stone-600">{workout.duration}</span>
               <WorkoutRowActions

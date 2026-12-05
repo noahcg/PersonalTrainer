@@ -19,7 +19,7 @@ export function ResetPasswordForm() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState(
     resetError === "recovery_expired"
-      ? "This reset link is expired or was already used. Send yourself a fresh reset email from the login page."
+      ? "This reset link has expired or has already been used. Send yourself a fresh reset email from the login page."
       : "Enter a new password for your account.",
   );
   const [saving, setSaving] = useState(false);

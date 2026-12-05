@@ -217,7 +217,7 @@ export async function DELETE(request: Request) {
     }
 
     const workoutId = clean(new URL(request.url).searchParams.get("id"));
-    if (!workoutId) return NextResponse.json({ error: "Workout id is required." }, { status: 400 });
+    if (!workoutId) return NextResponse.json({ error: "A workout ID is required." }, { status: 400 });
 
     const supabase = await createClient();
     const {

@@ -106,7 +106,7 @@ export async function POST(request: Request) {
 
     if (!metrics.age || !training.lastWorkoutWhen || !training.lastWorkoutWhat || !training.likes || !goals.primary || !readiness.medicalClearanceConfirmed) {
       return NextResponse.json(
-        { error: "Please complete age, last workout, workout style, goals, and medical clearance consent." },
+        { error: "Enter your age, last workout, preferred workout style, and goals, and confirm medical clearance." },
         { status: 400 },
       );
     }

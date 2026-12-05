@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     };
 
     if (!clientId) {
-      return NextResponse.json({ error: "Client id is required." }, { status: 400 });
+      return NextResponse.json({ error: "A client ID is required." }, { status: 400 });
     }
 
     if (!subject?.trim() || !message?.trim()) {

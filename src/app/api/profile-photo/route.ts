@@ -45,7 +45,7 @@ export async function POST(request: Request) {
     const file = formData.get("file");
 
     if (!(file instanceof File)) {
-      return NextResponse.json({ error: "Photo file is required." }, { status: 400 });
+      return NextResponse.json({ error: "A photo file is required." }, { status: 400 });
     }
 
     if (!file.type.startsWith("image/")) {
@@ -53,7 +53,7 @@ export async function POST(request: Request) {
     }
 
     if (file.size > maxFileSizeBytes) {
-      return NextResponse.json({ error: "Please choose an image under 2MB." }, { status: 400 });
+      return NextResponse.json({ error: "Please choose an image under 2 MB." }, { status: 400 });
     }
 
     const { data: profile, error: profileError } = await supabase

@@ -5,6 +5,7 @@ import { CalendarDays, Copy, Dumbbell, PencilLine, Plus, Save, Send, Users, X, t
 import { HTMLAttributes, forwardRef, useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatCount } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import { clientStatusLabel } from "@/lib/client-access";
@@ -381,7 +382,7 @@ export function TrainerPlansManager({
         <div className="grid gap-3 p-5 sm:grid-cols-2 lg:grid-cols-4 sm:p-6">
           <PlanWorkspaceMetric icon={CalendarDays} label="Plans" value={String(planSummary.total)} detail="Saved cycles" tone="text-charcoal-950" />
           <PlanWorkspaceMetric icon={Copy} label="Templates" value={String(planSummary.templates)} detail="Reusable starts" tone="text-sage-700" />
-          <PlanWorkspaceMetric icon={Users} label="Assignments" value={String(planSummary.assigned)} detail={`${clients.length} clients`} tone="text-bronze-500" />
+          <PlanWorkspaceMetric icon={Users} label="Assignments" value={String(planSummary.assigned)} detail={formatCount(clients.length, "client")} tone="text-bronze-500" />
           <PlanWorkspaceMetric icon={Dumbbell} label="Workouts" value={String(planSummary.workouts)} detail="Linked sessions" tone="text-stone-600" />
         </div>
       </Card>
@@ -392,9 +393,9 @@ export function TrainerPlansManager({
             <div className="flex items-start justify-between gap-3">
               <div>
                 <CardTitle>Plan library</CardTitle>
-                <p className="mt-1 text-sm text-stone-500">{plans.length} plans · {plans.filter((plan) => plan.template).length} templates</p>
+                <p className="mt-1 text-sm text-stone-500">{formatCount(plans.length, "plan")} · {formatCount(plans.filter((plan) => plan.template).length, "template")}</p>
               </div>
-              <Badge>{clients.length} clients</Badge>
+              <Badge>{formatCount(clients.length, "client")}</Badge>
             </div>
           </CardHeader>
           <CardContent className="space-y-3 lg:max-h-[calc(100vh-9rem)] lg:overflow-y-auto lg:pr-3">
@@ -416,7 +417,7 @@ export function TrainerPlansManager({
                     {plan.template ? <Badge variant="sage">Template</Badge> : null}
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2 text-xs text-stone-500">
-                    <span className="rounded-full bg-white/80 px-2.5 py-1">{plan.workouts.length} workouts</span>
+                    <span className="rounded-full bg-white/80 px-2.5 py-1">{formatCount(plan.workouts.length, "workout")}</span>
                     <span className="rounded-full bg-white/80 px-2.5 py-1">{plan.assignedClients.length} assigned</span>
                   </div>
                 </button>

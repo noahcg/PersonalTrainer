@@ -37,7 +37,7 @@ export async function POST() {
       return NextResponse.json(
         {
           error:
-            "This account is already a trainer account and cannot be completed as a client invite.",
+            "This email already belongs to a trainer account. Use a different email address to set up a client account.",
         },
         { status: 400 },
       );

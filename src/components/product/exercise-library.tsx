@@ -32,7 +32,7 @@ async function readExerciseImagePreview(file: File) {
   }
 
   if (file.size > 5 * 1024 * 1024) {
-    throw new Error("Please choose an image under 5MB.");
+    throw new Error("Please choose an image under 5 MB.");
   }
 
   return await new Promise<string>((resolve, reject) => {
@@ -49,7 +49,7 @@ async function uploadExerciseImage(file: File) {
   }
 
   if (file.size > 5 * 1024 * 1024) {
-    throw new Error("Please choose an image under 5MB.");
+    throw new Error("Please choose an image under 5 MB.");
   }
 
   const formData = new FormData();
