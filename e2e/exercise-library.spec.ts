@@ -153,7 +153,7 @@ test("workout picker shares canonical facets and preserves selections across fil
   const row = dialog.getByRole("button", { name: /TRX Row.*Strength/ }); await row.click();
   await dialog.getByRole("button", { name: "Clear all", exact: true }).click();
   await expect(dialog.getByRole("button", { name: "Deselect TRX Row", exact: true })).toBeVisible();
-  await dialog.getByRole("button", { name: "Add 1 exercises", exact: true }).click();
+  await dialog.getByRole("button", { name: "Add 1 exercise", exact: true }).click();
   await expect(page.getByText("TRX Row", { exact: true })).toBeVisible();
 });
 

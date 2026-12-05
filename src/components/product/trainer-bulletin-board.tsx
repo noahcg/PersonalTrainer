@@ -687,7 +687,7 @@ export function TrainerBulletinBoard({
                 <div>
                   <Dialog.Title className="font-serif text-4xl font-semibold text-charcoal-950">{editingId ? "Edit bulletin" : "Post bulletin"}</Dialog.Title>
                   <Dialog.Description className="mt-2 text-sm text-stone-600">
-                    {editingId ? "Refine the announcement and push the updated message to every client." : "This will appear in every client’s bulletin page."}
+                    {editingId ? "Refine the announcement and push the updated message to every client." : "This will appear on every client’s bulletin page."}
                   </Dialog.Description>
                 </div>
                 <Dialog.Close asChild>
@@ -875,7 +875,7 @@ export function TrainerBulletinBoard({
                               setSessionLocationDetails((current) => ({ ...current, mapUrl: event.target.value }));
                               setComposerErrors((current) => ({ ...current, sessionMapUrl: undefined, form: undefined }));
                             }}
-                            placeholder="Paste Apple Maps or Google Maps share link"
+                            placeholder="Paste an Apple Maps or Google Maps share link"
                             aria-invalid={Boolean(composerErrors.sessionMapUrl)}
                             className={composerErrors.sessionMapUrl ? "border-rose-300 focus-visible:border-rose-400 focus-visible:ring-rose-100" : undefined}
                           />

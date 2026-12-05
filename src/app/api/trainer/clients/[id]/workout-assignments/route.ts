@@ -30,7 +30,7 @@ export async function POST(request: Request, context: RouteContext<"/api/trainer
     const availableOn = cleanDate(scheduledFor);
     const completeBy = cleanDate(dueOn);
 
-    if (!selectedWorkoutId) return NextResponse.json({ error: "Workout id is required." }, { status: 400 });
+    if (!selectedWorkoutId) return NextResponse.json({ error: "A workout ID is required." }, { status: 400 });
     if (!availableOn && !completeBy) {
       return NextResponse.json({ error: "Set an available date or completion deadline." }, { status: 400 });
     }

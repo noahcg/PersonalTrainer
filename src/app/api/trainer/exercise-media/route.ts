@@ -58,7 +58,7 @@ export async function POST(request: Request) {
     const file = formData.get("file");
 
     if (!(file instanceof File)) {
-      return NextResponse.json({ error: "Image file is required." }, { status: 400 });
+      return NextResponse.json({ error: "An image file is required." }, { status: 400 });
     }
 
     if (!file.type.startsWith("image/")) {
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     }
 
     if (file.size > maxFileSizeBytes) {
-      return NextResponse.json({ error: "Please choose an image under 5MB." }, { status: 400 });
+      return NextResponse.json({ error: "Please choose an image under 5 MB." }, { status: 400 });
     }
 
     const admin = await ensureBucket();

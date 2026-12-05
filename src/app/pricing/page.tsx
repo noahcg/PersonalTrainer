@@ -59,7 +59,7 @@ const faqs = [
   },
   {
     question: "Can I speak with a reference?",
-    body: "Yes. If you’d like to hear from someone who has trained with me, ask when you reach out and I can see who’s available to talk.",
+    body: "Yes. If you’d like to hear from someone who has trained with me, ask when you reach out, and I can see who’s available to talk.",
   },
 ];
 
@@ -71,7 +71,7 @@ const presentation = {
     frequency: "1x / week",
     features: (sessions: number) => [
       { title: `${sessions} private, in-person training sessions.`, detail: "" },
-      { title: "2 custom written workouts.", detail: "You’ll have clear instructions for two workouts you can do on your own between our sessions." },
+      { title: "2 custom-written workouts.", detail: "You’ll have clear instructions for two workouts you can do on your own between our sessions." },
       { title: "Online coaching throughout the month.", detail: "I’ll help you stay on track, answer training questions, and adjust your workouts as needed." },
     ],
     fit: "A good fit if you want regular hands-on coaching and a clear plan for the days you train on your own.",

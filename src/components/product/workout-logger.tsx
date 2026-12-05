@@ -11,6 +11,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Check, Eye, LoaderCircle, Maximize2, MessageSquare, Save, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatCount } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
@@ -341,7 +342,7 @@ export function WorkoutLogger({ workout }: { workout: Workout }) {
 
       if (prescriptionType === "duration" || (prescriptionType === "intervals" && exercise.duration)) {
         if (!durationMinutes || !Number.isFinite(Number(durationMinutes)) || Number(durationMinutes) <= 0) {
-          return `Add minutes for ${exercise.name}, ${unitLabel}.`;
+          return `Enter a duration in minutes for ${exercise.name} (${unitLabel}).`;
         }
       }
 
@@ -366,7 +367,7 @@ export function WorkoutLogger({ workout }: { workout: Workout }) {
     }
 
     const effort = Number(perceivedEffort);
-    if (!Number.isInteger(effort) || effort < 1 || effort > 10) return "Add an overall effort from 1 to 10.";
+    if (!Number.isInteger(effort) || effort < 1 || effort > 10) return "Rate your overall effort from 1 to 10.";
 
     return null;
   }
@@ -481,7 +482,7 @@ export function WorkoutLogger({ workout }: { workout: Workout }) {
               </p>
               <div className="mt-4 flex flex-wrap gap-2 text-sm text-stone-600">
                 <Badge variant="sage">Complete</Badge>
-                <span className="rounded-full bg-stone-50 px-3 py-1.5">{total}/{total} exercises</span>
+                <span className="rounded-full bg-stone-50 px-3 py-1.5">{total}/{formatCount(total, "exercise")}</span>
                 {perceivedEffort ? <span className="rounded-full bg-stone-50 px-3 py-1.5">RPE {perceivedEffort}</span> : null}
               </div>
               {feedback ? (
@@ -528,7 +529,7 @@ export function WorkoutLogger({ workout }: { workout: Workout }) {
           </div>
           <div className="flex shrink-0 flex-wrap gap-2 text-sm text-stone-600 sm:justify-end">
             <span className="rounded-full bg-stone-50 px-3 py-1.5">{workout.dayLabel}</span>
-            <span className="rounded-full bg-stone-50 px-3 py-1.5">{total} exercises</span>
+            <span className="rounded-full bg-stone-50 px-3 py-1.5">{formatCount(total, "exercise")}</span>
           </div>
         </div>
       </section>
@@ -692,7 +693,7 @@ export function WorkoutLogger({ workout }: { workout: Workout }) {
       <div className="fixed inset-x-3 bottom-[5.75rem] z-40 grid grid-cols-[1fr_auto] items-center gap-3 rounded-[1.15rem] border border-white/70 bg-ivory-50/94 p-2.5 shadow-soft backdrop-blur-xl sm:hidden">
         <div className="min-w-0">
           <div className="mb-1.5 flex items-center justify-between gap-3 text-xs font-medium text-stone-600">
-            <span>{completed.length}/{total} exercises</span>
+            <span>{completed.length}/{formatCount(total, "exercise")}</span>
             <span>{Math.round(completionPercent)}%</span>
           </div>
           <Progress value={completionPercent} />

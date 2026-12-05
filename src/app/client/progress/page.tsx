@@ -47,7 +47,7 @@ export default async function ClientProgressPage() {
       role="client"
       title="Your progress"
       eyebrow="Progress tracking"
-      subtitle="Consistency, body weight trends, personal records, milestones, and photo metadata in one calm view."
+      subtitle="Consistency, body-weight trends, personal records, milestones, and photo metadata in one calm view."
       clientPortalAccess={clientPortalAccess}
     >
       <div className="grid gap-5 md:grid-cols-3">

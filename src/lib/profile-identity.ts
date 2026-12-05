@@ -40,7 +40,7 @@ export async function readImageFileAsDataUrl(file: File) {
   }
 
   if (file.size > 2 * 1024 * 1024) {
-    throw new Error("Please choose an image under 2MB.");
+    throw new Error("Please choose an image under 2 MB.");
   }
 
   return await new Promise<string>((resolve, reject) => {
@@ -61,7 +61,7 @@ export async function uploadProfilePhoto(file: File) {
   }
 
   if (file.size > 2 * 1024 * 1024) {
-    throw new Error("Please choose an image under 2MB.");
+    throw new Error("Please choose an image under 2 MB.");
   }
 
   const formData = new FormData();

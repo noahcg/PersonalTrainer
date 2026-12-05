@@ -1067,7 +1067,7 @@ function AppointmentDialog({
                   </label>
                   <Input
                     id="appointment-title"
-                    placeholder={itemKind === "client_appointment" && selectedClient ? `Session with ${selectedClient.name}` : "Client management, workout build, demo media, etc."}
+                    placeholder={itemKind === "client_appointment" && selectedClient ? `Session with ${selectedClient.name}` : "Client management, workout planning, demo media, etc."}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     className="mt-2"

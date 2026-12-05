@@ -95,7 +95,7 @@ export async function PATCH(request: Request) {
 
     const payload = (await request.json()) as PackageTypePayload;
     const id = clean(payload.id);
-    if (!id) return NextResponse.json({ error: "Package type id is required." }, { status: 400 });
+    if (!id) return NextResponse.json({ error: "A package type ID is required." }, { status: 400 });
 
     const admin = createAdminClient();
     const row = rowFromPayload(payload, trainerId);

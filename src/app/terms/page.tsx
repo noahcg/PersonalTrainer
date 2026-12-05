@@ -55,7 +55,7 @@ const sections = [
   {
     title: "Limitation of Liability",
     body: [
-      "To the fullest extent allowed by law, the app is provided as-is and without warranties of uninterrupted access, error-free operation, or fitness for a particular purpose.",
+      "To the fullest extent allowed by law, the app is provided as is and without warranties of uninterrupted access, error-free operation, or fitness for a particular purpose.",
       <>
         <BrandName /> is not responsible for indirect, incidental, consequential, or special damages arising from use of
         the app or reliance on information provided through it.

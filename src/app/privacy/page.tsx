@@ -21,7 +21,7 @@ const sections = [
     title: "How Information Is Used",
     body: [
       "Information is used to manage coaching relationships, prepare and adjust training plans, schedule sessions, communicate with clients, track progress, send account and invitation emails, deliver reminders, improve reliability, and protect the app.",
-      "Health and fitness-related information is used only for coaching and app operation. The app is not intended to be a medical record system.",
+      "Health- and fitness-related information is used only for coaching and app operation. The app is not intended to be a medical record system.",
     ],
   },
   {
@@ -56,7 +56,7 @@ const sections = [
     title: "Security",
     body: [
       "The app uses account-based access controls and service providers designed for secure hosting, authentication, and data storage.",
-      "No system can be guaranteed completely secure. Use a strong password, protect your account access, and notify the trainer if you believe your account has been compromised.",
+      "No system can be guaranteed to be completely secure. Use a strong password, protect your account access, and notify the trainer if you believe your account has been compromised.",
     ],
   },
   {

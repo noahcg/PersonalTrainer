@@ -137,8 +137,8 @@ function getNextAction(appointments: TrainerAppointment[], workouts: Workout[]) 
   return {
     type: "empty" as const,
     badge: brand.app.workspaceBadge,
-    title: "No upcoming item yet",
-    description: "Your trainer will place appointments and scheduled workouts here when they are ready.",
+    title: "Nothing upcoming yet",
+    description: "Appointments and workouts will appear here when your trainer schedules them.",
     primaryMeta: "Awaiting schedule",
     primaryMetaIso: null,
     secondaryMeta: "Planned by coach",

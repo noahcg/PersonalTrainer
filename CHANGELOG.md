@@ -8,6 +8,11 @@ This project uses pre-1.0 semver until intentional launch:
 - Minor: user-visible features, workflow changes, schema changes, integrations, and release-prep milestones.
 - Major: reserved for the intentional `1.0.0` launch.
 
+## [0.38.2] - 2026-12-04
+
+- Corrected spelling, punctuation, and grammar across public pages, account forms, trainer and client screens, and exercise demo copy.
+- Corrected saved exercise names and instructions, including “Kneel” in Half-Kneeling Thoracic Rotation.
+
 ## [0.38.1] - 2026-12-04
 
 - Refreshed the public homepage, trainer bio, and page metadata to reflect Nick’s in-home training and work with adults 50+.

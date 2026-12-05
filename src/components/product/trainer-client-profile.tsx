@@ -11,6 +11,7 @@ import { InviteComposeDialog } from "@/components/product/invite-compose-dialog"
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatCount } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Textarea } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
@@ -370,7 +371,7 @@ export function TrainerClientProfile({
       setDraftClient(nextClient);
       if (mode === "demo") persist(nextClient, coachingNotes, nextSessions);
       setSessionNotes("");
-      setMessage("In-person session logged and counted against package.");
+      setMessage("In-person session logged and counted against the package.");
       window.setTimeout(() => setMessage(null), 2400);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to log in-person session.");
@@ -424,7 +425,7 @@ export function TrainerClientProfile({
       setClient(nextClient);
       setDraftClient(nextClient);
       if (mode === "demo") persist(nextClient, coachingNotes, nextSessions);
-      setMessage("In-person session completed and counted against package.");
+      setMessage("In-person session completed and counted against the package.");
       window.setTimeout(() => setMessage(null), 2600);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to complete in-person session.");
@@ -801,7 +802,7 @@ export function TrainerClientProfile({
           };
         }),
       );
-      setMessage(selectedWorkoutAssignment ? "Workout schedule updated." : "Workout scheduled for client.");
+      setMessage(selectedWorkoutAssignment ? "Workout schedule updated." : "Workout scheduled for the client.");
       window.setTimeout(() => setMessage(null), 2400);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to assign workout.");
@@ -1116,7 +1117,7 @@ export function TrainerClientProfile({
                       ))
                     ) : (
                       <div className="rounded-[1.25rem] bg-stone-50 p-4 text-sm text-stone-500">
-                        No {assignmentHistoryFilter === "all" ? "workout assignments" : assignmentHistoryFilter} assignments match this view.
+                        No {assignmentHistoryFilter === "all" ? "workout" : assignmentHistoryFilter} assignments match this view.
                       </div>
                     )}
                     </div>
@@ -1321,7 +1322,7 @@ export function TrainerClientProfile({
                           <option value="">Keep current package</option>
                           {assignablePackageTypes.map((packageType) => (
                             <option key={packageType.id} value={packageType.id}>
-                              {packageType.name} · {packageType.sessionCount === null ? "Open" : `${packageType.sessionCount} sessions`}
+                              {packageType.name} · {packageType.sessionCount === null ? "Open" : formatCount(packageType.sessionCount, "session")}
                             </option>
                           ))}
                         </select>

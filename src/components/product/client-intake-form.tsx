@@ -237,7 +237,7 @@ export function ClientIntakeForm({
             <Textarea
               value={draft.training.lastWorkoutWhat}
               onChange={(event) => updateSection("training", "lastWorkoutWhat", event.target.value)}
-              placeholder="Example: 30-minute walk, upper body machines, yoga class, basketball, or no recent structured workout."
+              placeholder="Example: 30-minute walk, upper-body machines, yoga class, basketball, or no recent structured workout."
             />
           </Field>
 

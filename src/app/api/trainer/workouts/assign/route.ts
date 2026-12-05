@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     const completeBy = cleanDate(dueOn);
 
     if (!selectedWorkoutId) {
-      return NextResponse.json({ error: "Workout id is required." }, { status: 400 });
+      return NextResponse.json({ error: "A workout ID is required." }, { status: 400 });
     }
     if (selectedClientIds.length && !availableOn && !completeBy) {
       return NextResponse.json({ error: "Set an available date or completion deadline." }, { status: 400 });

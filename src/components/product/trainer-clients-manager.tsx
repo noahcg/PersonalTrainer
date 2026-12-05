@@ -425,7 +425,7 @@ export function TrainerClientsManager({
                   <PackageTypeButton
                     active={signupKind === "one_on_one"}
                     title="One-on-one"
-                    description="One client, individual session package."
+                    description="An individual training package for one client."
                     onClick={() => {
                       setSignupKind("one_on_one");
                       applyPackageType(initialPackageTypes.find((item) => item.kind === "one_on_one") ?? null);
@@ -434,7 +434,7 @@ export function TrainerClientsManager({
                   <PackageTypeButton
                     active={signupKind === "partner_training"}
                     title="Partner Training"
-                    description="Two clients trained together in the same location."
+                    description="Two clients train together at the same location."
                     onClick={() => {
                       setSignupKind("partner_training");
                       applyPackageType(initialPackageTypes.find((item) => item.kind === "partner_training") ?? null);
